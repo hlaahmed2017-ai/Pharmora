@@ -1,0 +1,7 @@
+﻿backend/db.php
+backend/test_connection.php
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

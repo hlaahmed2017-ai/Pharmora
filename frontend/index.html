@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pharmora | Smart Pharmacy Finder</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #f4faf7;
+            color: #164b3b;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 800;
+            color: #16845d;
+        }
+
+        .logo span {
+            color: #8acbb0;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #285c49;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #16845d;
+        }
+
+        .nav-login {
+            background: #16845d;
+            color: white !important;
+            padding: 11px 24px;
+            border-radius: 25px;
+        }
+
+        .hero {
+            min-height: 600px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(120deg, #e3f5eb, #f4faf7);
+        }
+
+        .hero-content {
+            max-width: 570px;
+        }
+
+        .hero-content .tag {
+            color: #16845d;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+            color: #164b3b;
+        }
+
+        .hero h1 span {
+            color: #16845d;
+        }
+
+        .hero p {
+            color: #5a756a;
+            line-height: 1.9;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .main-button {
+            display: inline-block;
+            background: #16845d;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .main-button:hover {
+            background: #105f43;
+            transform: translateY(-3px);
+        }
+
+        .about-button {
+            display: inline-block;
+            margin-left: 12px;
+            padding: 14px 28px;
+            border: 2px solid #16845d;
+            color: #16845d;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .hero-image {
+            width: 43%;
+            max-width: 480px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .hero-image img {
+            width: 100%;
+            display: block;
+        }
+
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-bottom: 12px;
+            color: #164b3b;
+        }
+
+        .section-title p {
+            color: #71877d;
+        }
+
+        .about {
+            background: white;
+            text-align: center;
+        }
+
+        .about-text {
+            max-width: 850px;
+            margin: auto;
+            line-height: 2;
+            color: #5b7469;
+            font-size: 16px;
+        }
+
+        .features {
+            background: #edf7f1;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .card .icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #16845d;
+        }
+
+        .card p {
+            color: #71877d;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .steps {
+            background: white;
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            background: #dff3e8;
+            color: #16845d;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .cta {
+            text-align: center;
+            background: #236b57;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #d7eee3;
+            margin-bottom: 25px;
+        }
+
+        .cta .main-button {
+            background: white;
+            color: #16845d;
+        }
+
+        footer {
+            background: #123f32;
+            color: #d7eee3;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 800px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 6%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .about-button {
+                margin: 12px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Pharmora<span>.</span></div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How It Works</a></li>
+    </ul>
+
+    <a href="pages/login.html" class="nav-login">Login</a>
+</nav>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">YOUR HEALTH, OUR PRIORITY</div>
+
+        <h1>
+            Find Your Medicine,
+            <span>Find Your Pharmacy.</span>
+        </h1>
+
+        <p>
+            Pharmora is a smart pharmacy finder platform that helps
+            you search for medicines and discover nearby pharmacies
+            using your current location.
+        </p>
+
+        <a href="pages/login.html" class="main-button">
+            Get Started
+        </a>
+
+        <a href="#about" class="about-button">
+            About Pharmora
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+            alt="Healthcare professional"
+        >
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>About Pharmora</h2>
+        <p>Making medicine searching easier and smarter.</p>
+    </div>
+
+    <p class="about-text">
+        Pharmora is a Smart Pharmacy Finder and Medication Assistance
+        System designed to make finding medicines and nearby pharmacies
+        easier.
+
+        The platform allows customers to search for medicines, share
+        their current location, and discover pharmacies around them
+        through an interactive map.
+
+        Our goal is to save time, simplify the pharmacy search process,
+        and make healthcare information more accessible.
+    </p>
+
+</section>
+
+<section class="features" id="features">
+
+    <div class="section-title">
+        <h2>What Pharmora Offers</h2>
+        <p>Useful tools designed to make your experience easier.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">💊</div>
+            <h3>Medicine Search</h3>
+            <p>
+                Search for medicines and view available medicine
+                information from the Pharmora database.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📍</div>
+            <h3>Nearby Pharmacies</h3>
+            <p>
+                Use your location to discover nearby pharmacies
+                and see their distance from you.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🗺️</div>
+            <h3>Interactive Map</h3>
+            <p>
+                Explore pharmacy locations on a map and select
+                a pharmacy to view its location.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="steps" id="how">
+
+    <div class="section-title">
+        <h2>How It Works</h2>
+        <p>Three simple steps to get started.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="step-number">1</div>
+            <h3>Create Your Account</h3>
+            <p>
+                Register or log in to access your Pharmora
+                customer dashboard.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="step-number">2</div>
+            <h3>Search & Locate</h3>
+            <p>
+                Enter a medicine name and allow location access
+                to find nearby pharmacies.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="step-number">3</div>
+            <h3>Explore the Map</h3>
+            <p>
+                View pharmacy details, compare distances,
+                and select a pharmacy on the map.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cta">
+
+    <h2>Ready to Get Started?</h2>
+
+    <p>
+        Your smarter pharmacy search starts here.
+    </p>
+
+    <a href="pages/login.html" class="main-button">
+        Login to Pharmora
+    </a>
+
+</section>
+
+<footer>
+    <p>© 2026 Pharmora. All Rights Reserved.</p>
+    <p>Smart Pharmacy Finder & Medication Assistance System</p>
+</footer>
+
+</body>
+</html>
