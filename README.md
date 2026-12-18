@@ -191,3 +191,20 @@ GitHub: [@hlaahmed2017-ai](https://github.com/hlaahmed2017-ai)
 ## 📄 License
 
 This project was developed for educational and academic purposes.
+## 📸 Project Screenshots
+
+### 🏠 Homepage
+The Pharmora landing page introduces the platform and its main services.
+
+![Pharmora Homepage](frontend/assets/screenshots/homepage.webp)
+
+### 🔐 Login Page
+A simple login interface for registered users.
+
+![Pharmora Login](frontend/assets/screenshots/login.webp)
+
+### 🗺️ Pharmacy Map
+An interactive map displaying pharmacy locations around Cairo and Giza.
+
+![Pharmora Pharmacy Map](frontend/assets/screenshots/pharmacy-map.webp)
+
